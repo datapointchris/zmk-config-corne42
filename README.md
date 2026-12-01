@@ -232,7 +232,7 @@ hot-swap socket.
 Change one thing between captures. Reseating a switch and changing the output in one test leaves
 either as the cause.
 
-## Passwords — every digit, symbol and Shift waits out a timer, so the pauses go between words
+## Generating Ergonomic Passwords
 
 These rules make a 12-character password roll on this keymap: two words, two digits, one symbol and
 one capital. The digits sit on NPAD and the symbols on DEVLEFT. Each key that reaches them waits
