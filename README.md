@@ -232,6 +232,81 @@ hot-swap socket.
 Change one thing between captures. Reseating a switch and changing the output in one test leaves
 either as the cause.
 
+## Passwords — every digit, symbol and Shift waits out a timer, so the pauses go between words
+
+These rules make a 12-character password roll on this keymap: two words, two digits, one symbol and
+one capital. The digits sit on NPAD and the symbols on DEVLEFT. Each key that reaches them waits
+out a timer before it acts:
+
+| Key | Idle it needs before it | Pressed sooner, it types |
+| --- | --- | --- |
+| NPAD, inner left thumb | 150 ms | Delete |
+| DEVLEFT, middle right thumb | 150 ms | Space |
+| A+S and L+; combos | 150 ms | both letters |
+| D and K as Shift | 100 ms | the letter |
+
+So each digit group, symbol and shifted capital starts after a short pause. The rules put those
+pauses where the hands stop anyway, between words. Never use an example from this section, because
+it is public.
+
+Holding a thumb puts these under the other hand:
+
+```text
+NPAD, inner left thumb held              DEVLEFT, middle right thumb held
+U I O  →  7 8 9                          Q W E R T  →  ! @ % & ?
+J K L  →  4 5 6    P → -    H → $        A S D F G  →  ^ = _ $ *
+M , .  →  1 2 3                          Z X C V    →  < | - >
+```
+
+- **Start on a plain lowercase letter.** The hands find the board on letters, so no hold, digit or
+  symbol comes first. The first letter is not a home-row mod. With no key before it, nothing keeps
+  it from acting as a modifier.
+- **The symbol repeats the key just typed, or comes from a combo on the free hand.** Type `r`,
+  pause, hold DEVLEFT and press `r` again for `&`. The finger already rests on the key, so the pause
+  costs no movement. `e` gives `%`, `w` gives `@` and `g` gives `*`. The ring finger works as well
+  as the index. A combo works when the other hand typed last: L+; for `-` after a left-hand letter,
+  A+S for `_` after a right-hand one.
+- **The symbol never repeats a home-row mod, and is never `$`.** `d` followed by `_` from the same
+  key feels awkward. `$` feels awkward wherever it goes.
+- **Avoid two thumb holds back to back.** Switching straight from NPAD to DEVLEFT, or back, stalls
+  both hands. When the digits touch the symbol, both come from NPAD: hold it and type `poi` for
+  `-98`.
+- **The digits are two keys rolling toward the index finger.** With NPAD held, typing `lk` gives
+  `65`, `ou` gives `97`, and `.m` gives `31`.
+- **After NPAD lets go, the next key sits on a main column.** A stretch to the inner column, such as
+  T or B, right after the hold breaks the roll.
+- **A capital uses the home-row Shift on the other hand: K for a left-hand letter, D for a
+  right-hand one.** The shifting hand has to be idle, and its Shift finger free.
+  - An `E` straight after `i` fails, because the middle finger has to drop from `i` to `k`.
+  - `p`, `o`, then a capital `R` fails, because the right hand stops mid-word to hold `k`.
+  - A capital inside a word works when the shifting hand has been resting.
+- **Right after NPAD, capitalize a left-hand letter.** The right hand then holds Shift, and the left
+  hand never goes from holding the thumb to holding D. The digits before it leave the middle finger
+  free or end it on K. `65`, `54`, `64`, `97` and `31` do. `98` and `32` leave it on another row.
+- **A capital at the end repeats the last letter,** typed again with K held, so it is a left-hand
+  letter.
+
+Each password differs from the one before it in two ways: whether the digits touch the symbol, and
+whether the capital comes last. Two shapes alternate. `‖` marks a pause, `N:` holds NPAD, `S:` holds
+DEVLEFT, and `⇧k c` holds K and types `c`.
+
+| Shape | Digits | Capital | Typed as | Example |
+| --- | --- | --- | --- | --- |
+| word, digits, Word, symbol | apart from the symbol | inside | `mint ‖ N:kj ⇧k c over ‖ S:r` | `mint54Cover&` |
+| word, `-` and digits, word, capital | beside the symbol | last | `undo ‖ N:pou cave ⇧k e` | `undo-97caveE` |
+
+These broke the roll:
+
+| Fragment | What goes wrong |
+| --- | --- |
+| `viEw` | the middle finger drops from `i` to `k` to shift the `E` |
+| `poRch` | the right hand stops mid-word to hold `k` |
+| `…31Music`, `…97Image` | the left hand goes from holding NPAD to holding D, for a letter on or between the digit keys |
+| `puma21!` | NPAD straight into DEVLEFT, then a pinky reach to `q` |
+| `pour&65`, `mow@31` | DEVLEFT straight into NPAD |
+| `…98town` | a stretch up to `t` right after NPAD |
+| `vine_` | the left hand jumps off `e` into A+S |
+
 ## Beside the other configs — the Piantor shares the positions, not the board
 
 [zmk-config-piantor-pro-bt](https://github.com/datapointchris/zmk-config-piantor-pro-bt) is the
