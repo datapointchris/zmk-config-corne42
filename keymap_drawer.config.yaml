@@ -31,7 +31,7 @@ draw_config:
   combo_w: 40
   combo_h: 36
 
-  # Font sizes
+  # Padding
   inner_pad_w: 2
   inner_pad_h: 2
   outer_pad_w: 20
